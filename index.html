@@ -1,1349 +1,1534 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan your next project with Cynbit.">
+    <title>Cynbit Technologies | Website Improvement Prototype</title>
+    <style>
+:root {
+    --primary: #2357ce;
+    --primary-dark: #1741a2;
+    --navy: #142239;
+    --text: #202c3d;
+    --muted: #526176;
+    --background: #f3f6fa;
+    --white: #fff;
+    --border: #dce3ec;
+    --radius: 9px;
+}
 
-    <meta name="description"
-    content="Explore Cynbit technology services and plan your next digital project.">
+* {
+    box-sizing: border-box;
+}
 
-    <title>Cynbit Technologies | Project Discovery</title>
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+body {
+    margin: 0;
+    font: 16px/1.6 Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--white);
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container, .navbar {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 72px 0;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-label {
+    display: inline-block;
+    color: #9ec2ff;
+    font-size: 13px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d4dfed;
+    margin-bottom: 25px;
+    max-width: 570px;
+}
+
+.hero-note {
+    border: 1px solid #52627b;
+    border-radius: var(--radius);
+    padding: 26px;
+}
+
+.hero-note h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+.hero-note p {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    font-size: 14px;
+    margin: 0;
+    padding: 13px 0;
+    border-top: 1px solid #52627b;
+}
+
+.hero-note span {
+    color: #9ec2ff;
+    font-weight: 700;
+}
+
+.section {
+    padding: 58px 0;
+}
+
+.section h2 {
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -.5px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 44px;
+}
+
+.button:hover {
+    background: var(--primary-dark);
+}
+
+.button.secondary {
+    background: var(--white);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.button.secondary:hover {
+    background: var(--background);
+}
+
+:focus-visible {
+    outline: 3px solid #709cf0;
+    outline-offset: 3px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.service-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: var(--muted);
+    flex: 1;
+    margin-bottom: 18px;
+}
+
+.service-link {
+    border: 0;
+    background: transparent;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    text-align: left;
+}
+
+.service-link:hover {
+    text-decoration: underline;
+}
+
+.planner-section {
+    background: var(--background);
+}
+
+.planner-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, .78fr) minmax(0, 1.8fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.planner-sidebar {
+    padding: 24px 0;
+}
+
+.planner-sidebar h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.planner-sidebar > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.step-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+}
+
+.step-list li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+    color: var(--muted);
+}
+
+.step-list li > span {
+    flex: 0 0 33px;
+    height: 33px;
+    border: 1px solid #b7c4d5;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-list strong, .step-list small {
+    display: block;
+}
+
+.step-list strong {
+    font-size: 15px;
+}
+
+.step-list small {
+    font-size: 12px;
+}
+
+.step-list li[aria-current="step"] {
+    color: var(--text);
+}
+
+.step-list li[aria-current="step"] > span {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.step-list li.done > span {
+    color: #166534;
+    border-color: #86b89a;
+    background: #eaf5ed;
+}
+
+.planner-card {
+    min-width: 0;
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 6px 22px #1422390a;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+progress {
+    display: block;
+    width: 100%;
+    height: 7px;
+    border: 0;
+    border-radius: 9px;
+    overflow: hidden;
+    appearance: none;
+    accent-color: var(--primary);
+    background: #e2e8f1;
+    margin-bottom: 28px;
+}
+
+progress::-webkit-progress-bar {
+    background: #e2e8f1;
+}
+
+progress::-webkit-progress-value {
+    background: var(--primary);
+}
+
+progress::-moz-progress-bar {
+    background: var(--primary);
+}
+
+.form-step {
+    display: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.form-step.active {
+    display: block;
+}
+
+.form-step legend {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #b9c6d7;
+    background: var(--white);
+    color: var(--text);
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 3px;
+}
+
+.count {
+    color: var(--muted);
+    text-align: right;
+    font-size: 12px;
+}
+
+.field-note, .privacy-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.form-actions, .result-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.form-actions {
+    justify-content: flex-end;
+}
+
+.review, #project-summary {
+    background: var(--background);
+    border-radius: 8px;
+    padding: 17px;
+    margin-bottom: 18px;
+}
+
+.review p {
+    font-size: 14px;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.result-label {
+    color: #166534;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+#result h2 {
+    font-size: 27px;
+}
+
+#result h3 {
+    font-size: 17px;
+    margin: 21px 0 10px;
+}
+
+#service-description {
+    color: var(--muted);
+}
+
+#project-summary {
+    display: grid;
+    grid-template-columns: 150px minmax(0,1fr);
+    gap: 8px 12px;
+}
+
+#project-summary dt {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#project-summary dd {
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#next-steps, #planning-advice {
+    padding-left: 22px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#next-steps li, #planning-advice li {
+    margin-bottom: 9px;
+}
+
+.advice {
+    background: #f1f6ff;
+    border-left: 3px solid var(--primary);
+    padding: 15px 18px;
+    margin: 22px 0;
+}
+
+#result .advice h3 {
+    margin-top: 0;
+}
+
+#status {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    background: var(--navy);
+    color: #d4dfed;
+    padding: 25px 0;
+    font-size: 13px;
+}
+
+.footer p + p {
+    margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+    .hero-layout {
+        gap: 28px;
+    }
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .planner-layout {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .planner-sidebar {
+        padding: 0;
+    }
+    .step-list {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 12px;
+    }
+    .step-list small {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 0;
+    }
+    .nav-links {
+        gap: 12px 18px;
+    }
+    .hero {
+        padding: 44px 0;
+    }
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+    .section {
+        padding: 40px 0;
+    }
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    .planner-card {
+        padding: 20px;
+    }
+    .step-list {
+        gap: 6px;
+    }
+    .step-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .step-list strong {
+        font-size: 12px;
+    }
+    .form-actions .button {
+        flex: 1 1 auto;
+    }
+    #project-summary {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    #project-summary dd {
+        margin-bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* Corporate website extension: original, engineering-inspired visual system. */
+:root {
+    --primary: #08766f;
+    --primary-dark: #065a55;
+    --navy: #0d202d;
+    --text: #182e38;
+    --muted: #50616a;
+    --background: #eff5f3;
+    --border: #d6e2df;
+    --radius: 8px;
+}
+.demo-banner { background: #e7f0ed; color: #38554e; padding: 6px 5%; font-size: 12px; display: flex; justify-content: space-between; gap: 10px; }
+.demo-banner a { text-decoration: underline; }
+.skip-link { position: absolute; top: -100px; left: 12px; padding: 12px; background: white; z-index: 5; }
+.skip-link:focus { top: 12px; }
+.navbar { min-height: 76px; }
+.nav-links { align-items: center; gap: 20px; }
+.nav-planner { color: var(--primary); font-weight: 700; }
+.hero { padding: 82px 0; background: #0d202d; }
+.hero-layout { grid-template-columns: 1.12fr 1fr; gap: 60px; }
+.hero h1 { font-size: clamp(42px, 5.9vw, 74px); letter-spacing: -3px; line-height: 1.07; }
+.hero h1 span { color: #a9dccc; }
+.section-label { color: #a9dccc; letter-spacing: 1.1px; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #a9dccc; margin-right: 8px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .button { background: #a9dccc; color: #102e30; border-color: #a9dccc; }
+.hero .button:hover { background: #c5f0e1; }
+.hero .button.secondary { background: transparent; color: #e3f1ee; border-color: #617d80; }
+.hero p.hero-small { margin: 20px 0 0; color: #b7cdcc; font-size: 13px; }
+.hero-note { background: #122a36; border-color: #34505b; padding: 22px; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; font: 11px/1.4 monospace; letter-spacing: 1.1px; color: #a9dccc; }
+.panel-top .live-dot { color: #8bd3b5; }
+.architecture { margin: 12px 0 14px; }
+.architecture svg { display: block; width: 100%; height: auto; }
+.hero-note p { border-color: #34505b; color: #c8dbd9; }
+.hero-note span { color: #a9dccc; }
+.eyebrow { display: inline-block; font: 700 12px/1.5 Arial, sans-serif; letter-spacing: 1.7px; color: var(--primary); margin-bottom: 12px; }
+.service-number { font: 600 13px monospace; background: var(--background); padding: 8px; border-radius: 4px; }
+.service-card { transition: border-color .2s ease; }
+.service-card:hover { border-color: var(--primary); }
+.product-section { background: #f6f8f7; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.product-grid article { background: white; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: 12px; }
+.product-mark { background: #0d202d; color: #a9dccc; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 8px; font: 700 15px monospace; }
+.product-grid p, .process-grid p, .internship p { color: var(--muted); font-size: 14px; }
+.product-grid a, .process-grid a { color: var(--primary); font-size: 14px; font-weight: 700; margin-top: auto; }
+.internship { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: white; }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.process-grid article { border-top: 2px solid var(--border); padding-top: 18px; }
+.process-grid article:first-child { border-color: var(--primary); }
+.process-grid span { color: var(--primary); font: 600 13px monospace; }
+.process-grid h3 { margin: 10px 0; }
+.process-grid a { display: inline-block; margin-top: 12px; }
+.contact-panel { background: #e5f0ed; padding: 36px; margin-bottom: 48px; border-radius: var(--radius); }
+.footer a { text-decoration: underline; }
+@media(max-width: 900px) { .hero-layout { grid-template-columns: 1fr; gap: 30px; } .process-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 600px) { .hero { padding: 50px 0; } .hero h1 { letter-spacing: -1.6px; } .product-grid, .process-grid { grid-template-columns: 1fr; } .internship { align-items: flex-start; flex-direction: column; } .contact-panel { padding: 24px; } .nav-links { gap: 12px; } }
+
+.contact-section { background:#eef4f3; scroll-margin-top:24px; }
+.contact-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:32px; align-items:start; }
+.contact-options { padding:16px 0; min-width:0; }
+.contact-options h3,.contact-card h3 {font-size:24px;line-height:1.25;margin-bottom:10px;}
+.contact-options>p {color:var(--muted);margin-bottom:20px;}
+.quick-contact {display:flex;align-items:center;gap:14px;background:white;border:1px solid #d7e3df;border-radius:12px;padding:15px;margin-bottom:10px;min-width:0;transition:transform .18s,border-color .18s;}
+.quick-contact:hover {transform:translateY(-2px);border-color:#568b81;}
+.quick-contact>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;}
+.quick-contact strong,.quick-contact small {display:block;}
+.quick-contact small {color:#536b65;font-size:13px;}
+.contact-icon,.contact-lock,.success-icon {display:grid;place-items:center;background:#dcefe8;color:#165c49;flex:none;width:42px;height:42px;border-radius:11px;font-size:21px;}
+.contact-address {padding:18px 0;color:#324b46;}
+.contact-address p {margin:5px 0 8px;}
+.contact-address a {text-decoration:underline;}
+.contact-options details {border-top:1px solid #d0dfdb;padding:13px 0;}
+.contact-options summary {cursor:pointer;font-weight:600;}
+.contact-options details p {font-size:14px;color:#4a645e;padding-top:8px;}
+.contact-card {background:white;border:1px solid #d5e3df;border-radius:16px;padding:32px;box-shadow:0 12px 34px #163b3010;min-width:0;}
+.contact-card-head {display:flex;justify-content:space-between;gap:16px;align-items:center;}
+.contact-card-head .eyebrow {font-size:11px;}
+.contact-mode {font-size:13px;color:#526b65;padding:9px 12px;background:#f2f6f5;border-radius:7px;margin:10px 0 20px;}
+.contact-steps {list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0;margin:0 0 24px;}
+.contact-steps li {font-size:12px;padding:9px 4px;text-align:center;border-bottom:3px solid #dce7e4;color:#536b65;}
+.contact-steps li[aria-current="step"] {color:#17624f;border-color:#17624f;font-weight:700;}
+.contact-card .consent {display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;color:#4d625e;margin:10px 0 18px;}
+.contact-card .consent input {width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#17624f;}
+.contact-wide {width:100%;}
+.contact-row {display:flex;justify-content:space-between;gap:12px;margin:12px 0;}
+.contact-card button:disabled {opacity:.65;cursor:not-allowed;}
+.demo-code,.verified-label {background:#e8f4ec;color:#185b3d;padding:12px;border-radius:7px;margin:12px 0;overflow-wrap:anywhere;}
+#contact-status {font-size:14px;margin-top:16px;color:#425950;overflow-wrap:anywhere;}
+#contact-status.error {color:#a12c24;}
+.success-icon {margin-bottom:18px;}
+#inquiry-success p {margin:12px 0;overflow-wrap:anywhere;}
+.admin-main {padding:40px 0;min-height:80vh;}
+.admin-header {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;}
+.admin-login {max-width:460px;}
+.admin-metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.admin-metric {padding:20px;background:#fff;border:1px solid #d5e3df;border-radius:12px;}
+.admin-metric strong {display:block;font-size:32px;line-height:1.2;}
+.admin-metric span {font-size:13px;color:#536b65;}
+.inbox-item {background:white;border:1px solid #d5e3df;border-radius:12px;padding:20px;margin-bottom:12px;overflow-wrap:anywhere;}
+.inbox-item h3 {font-size:18px;margin-bottom:6px;}
+.inbox-item p {margin:8px 0;white-space:pre-wrap;}
+.inbox-item select {max-width:220px;margin:12px 0;}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:16px}.contact-card{padding:22px}.contact-options{padding:0}.admin-metrics{grid-template-columns:1fr}.contact-steps li{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.quick-contact{transition:none}.quick-contact:hover{transform:none}}
+
+/* Standalone assessment demo */
+.demo-inbox {padding:24px 0 56px;}
+.demo-inbox details {border:1px solid var(--border);background:#fff;padding:20px;border-radius:12px;}
+.demo-inbox summary {cursor:pointer;font-weight:700;color:var(--primary);}
+.demo-inbox .admin-metrics {margin:18px 0;}
+.demo-inbox #local-inbox {display:grid;gap:12px;}
+.demo-inbox .inbox-item {overflow-wrap:anywhere;}
+.demo-inbox .field-note {margin:10px 0;}
+
+    </style>
+
+
+
 </head>
-
 <body>
-
     <a class="skip-link" href="#home">Skip to content</a>
-
-    <div class="demo-banner">
-        Independent assessment prototype
-        <a href="https://www.cynbit.in/">Original website ↗</a>
-    </div>
-
-    <!-- Navigation -->
+    <div class="demo-banner">Independent assessment prototype · local simulation <a href="https://www.cynbit.in/">Original website ↗</a></div>
 
     <header class="header">
-
         <nav class="navbar" aria-label="Main navigation">
-
-            
-        <a href="#home" class="logo">
-                cynbit<span>.</span>
-            </a>
+            <a href="https://www.cynbit.in/" class="logo">cynbit<span>.</span></a>
 
             <div class="nav-links">
                 <a href="#home">Home</a>
                 <a href="#services">Services</a>
                 <a href="#products">Products</a>
-                <a href="#process">Our Approach</a>
-                <a href="#planner" class="nav-planner">Project Advisor</a>
+                <a href="#process">Our approach</a>
+                <a href="#planner" class="nav-planner">Project advisor <span>↗</span></a>
                 <a href="#contact">Contact</a>
             </div>
-
         </nav>
-
     </header>
 
     <main>
-
-        <!-- Home section -->
-
         <section class="hero" id="home">
-
             <div class="container hero-layout">
-
                 <div>
-
-                    <span class="section-label">
-                        <span class="status-dot"></span>
-                        Engineering for modern businesses
-                    </span>
-
-                    <h1>
-                        Build what's next.
-                        <br>
-                        <span>Make it work.</span>
-                    </h1>
-
-                    <p>
-                        AI automation, custom software and reliable cloud
-                        infrastructure for modern businesses. Find the right
-                        technology solution for your next digital project.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a href="#planner" class="button">
-                            Start project discovery →
-                        </a>
-
-                        <a href="#services" class="button secondary">
-                            Explore services
-                        </a>
-
-                    </div>
-
-                    <p class="hero-small">
-                        Get an instant project blueprint before your
-                        first consultation.
-                    </p>
-
+                <span class="section-label"><span class="status-dot"></span> Engineering for modern businesses</span>
+                <h1>Build what’s next.<br><span>Make it work.</span></h1>
+                <p>AI automation, custom software and reliable cloud infrastructure for ambitious businesses. Find the right starting point for your next digital project.</p>
+                <div class="hero-actions"><a href="#planner" class="button">Start project discovery <span aria-hidden="true">→</span></a><a href="#services" class="button secondary">Explore services</a></div>
+                <p class="hero-small">New: Get an instant project blueprint before your first consultation.</p>
                 </div>
-
-                <aside class="hero-note">
-
-                    <div class="panel-top">
-                        <span>PROJECT DISCOVERY / 01</span>
-                        <span class="live-dot">●</span>
+                <aside class="hero-note" aria-label="Project blueprint overview">
+                    <div class="panel-top"><span>PROJECT DISCOVERY / 01</span><span class="live-dot">●</span></div>
+                    <div class="architecture" aria-hidden="true">
+                        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#263c4d" stroke-width=".7"/></pattern></defs><rect width="400" height="210" fill="url(#grid)"/><g fill="none" stroke="#619b9e" stroke-width="1.5"><path d="M200 44V78M80 142V108H200M320 142V108H200M200 108V142" stroke-dasharray="4 4"/><rect x="130" y="12" width="140" height="36" rx="5"/><rect x="120" y="77" width="160" height="32" rx="5" fill="#16383d"/><rect x="20" y="142" width="120" height="45" rx="5"/><rect x="145" y="142" width="110" height="45" rx="5"/><rect x="260" y="142" width="120" height="45" rx="5"/></g><g fill="#cbe4df" font-size="11" font-family="Arial" text-anchor="middle"><text x="200" y="34">BUSINESS GOAL</text><text x="200" y="97">PROJECT ADVISOR</text><text x="80" y="162">SERVICE</text><text x="80" y="175">MATCH</text><text x="200" y="162">PROJECT</text><text x="200" y="175">ROADMAP</text><text x="320" y="162">DOWNLOAD</text><text x="320" y="175">BRIEF</text></g></svg>
                     </div>
-
-                    <div class="architecture">
-
-                        <svg viewBox="0 0 400 210"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true">
-
-                            <defs>
-                                <pattern id="grid"
-                                        width="20"
-                                        height="20"
-                                        patternUnits="userSpaceOnUse">
-
-                                    <path d="M20 0H0V20"
-                                        fill="none"
-                                        stroke="#263c4d"
-                                        stroke-width=".7"/>
-                                </pattern>
-                            </defs>
-
-                            <rect width="400"
-                                height="210"
-                                fill="url(#grid)"/>
-
-                            <g fill="none"
-                            stroke="#619b9e"
-                            stroke-width="1.5">
-
-                                <path d="M200 44V78M80 142V108H200M320 142V108H200M200 108V142"
-                                      stroke-dasharray="4 4"/>
-
-                                <rect x="130" y="12" width="140" height="36" rx="5"/>
-
-                                <rect x="120" y="77" width="160" height="32"
-                                      rx="5" fill="#16383d"/>
-
-                                <rect x="20" y="142" width="120" height="45" rx="5"/>
-
-                                <rect x="145" y="142" width="110" height="45" rx="5"/>
-
-                                <rect x="260" y="142" width="120" height="45" rx="5"/>
-
-                            </g>
-
-                            <g fill="#cbe4df"
-                               font-size="11"
-                               font-family="Arial"
-                               text-anchor="middle">
-
-                                <text x="200" y="34">BUSINESS GOAL</text>
-                                <text x="200" y="97">PROJECT ADVISOR</text>
-
-                                <text x="80" y="162">SERVICE</text>
-                                <text x="80" y="175">MATCH</text>
-
-                                <text x="200" y="162">PROJECT</text>
-                                <text x="200" y="175">ROADMAP</text>
-
-                                <text x="320" y="162">DOWNLOAD</text>
-                                <text x="320" y="175">BRIEF</text>
-
-                            </g>
-
-                        </svg>
-
-                    </div>
-
                     <h2>From requirement to roadmap</h2>
-
                     <p><span>01</span> Define your objective</p>
-                    <p><span>02</span> Get personalized guidance</p>
+                    <p><span>02</span> Get tailored guidance</p>
                     <p><span>03</span> Prepare for consultation</p>
-
                 </aside>
-
             </div>
-
         </section>
 
-        <!-- Services section -->
-
         <section class="section container" id="services">
-
             <span class="eyebrow">SERVICE ECOSYSTEM</span>
-
-            <h2>Technology solutions for your business.</h2>
-
+            <h2>Engineering across four domains.</h2>
             <p class="description">
-                Explore our services and find the right solution
-                for your business requirements.
+                Explore Cynbit’s core technology services. Select one to start planning, or use the advisor if you are unsure.
             </p>
 
             <div class="service-grid">
-
                 <article class="service-card">
-
                     <span class="service-number">01</span>
-
                     <h3>AI &amp; Automation</h3>
-
-                    <p>
-                        Automate repetitive business tasks and
-                        improve operational efficiency.
-                    </p>
-
-                    <button type="button"
-                            class="service-link"
-                            data-goal="automation">
-
-                        Plan this service →
-
-                    </button>
-
+                    <p>Automate repetitive tasks and improve business workflows.</p>
+                    <button type="button" class="service-link" data-goal="automation">Plan this service <span aria-hidden="true">→</span></button>
                 </article>
 
                 <article class="service-card">
-
                     <span class="service-number">02</span>
-
                     <h3>Software Development</h3>
-
-                    <p>
-                        Develop custom websites, applications and
-                        software based on your business needs.
-                    </p>
-
-                    <button type="button"
-                            class="service-link"
-                            data-goal="software">
-
-                        Plan this service →
-
-                    </button>
-
+                    <p>Build applications tailored to your business requirements.</p>
+                    <button type="button" class="service-link" data-goal="software">Plan this service <span aria-hidden="true">→</span></button>
                 </article>
 
                 <article class="service-card">
-
                     <span class="service-number">03</span>
-
                     <h3>Cloud Solutions</h3>
-
-                    <p>
-                        Improve infrastructure, system reliability
-                        and business scalability.
-                    </p>
-
-                    <button type="button"
-                            class="service-link"
-                            data-goal="cloud">
-
-                        Plan this service →
-
-                    </button>
-
+                    <p>Improve infrastructure, scalability and system reliability.</p>
+                    <button type="button" class="service-link" data-goal="cloud">Plan this service <span aria-hidden="true">→</span></button>
                 </article>
 
                 <article class="service-card">
-
                     <span class="service-number">04</span>
-
                     <h3>Digital Marketing</h3>
-
-                    <p>
-                        Improve online visibility and reach
-                        potential customers.
-                    </p>
-
-                    <button type="button"
-                            class="service-link"
-                            data-goal="marketing">
-
-                        Plan this service →
-
-                    </button>
-
+                    <p>Improve your online presence and reach potential customers.</p>
+                    <button type="button" class="service-link" data-goal="marketing">Plan this service <span aria-hidden="true">→</span></button>
                 </article>
-
             </div>
-
         </section>
-
-        <!-- Products section -->
 
         <section class="product-section section" id="products">
-
             <div class="container">
-
                 <span class="eyebrow">PRODUCT ECOSYSTEM</span>
-
                 <h2>Software built for real challenges.</h2>
-
-                <p class="description">
-                    Explore Cynbit's products and learning initiatives.
-                </p>
-
+                <p class="description">Explore the products and learning initiatives described on Cynbit’s official website.</p>
                 <div class="product-grid">
-
-                    <article>
-
-                        <span class="product-mark">CS</span>
-
-                        <h3>Cynbit Studio</h3>
-
-                        <p>
-                            Career development and adaptive
-                            coding practice.
-                        </p>
-
-                        <a href="https://www.cynbit.in/products">
-                            Explore Studio ↗
-                        </a>
-
-                    </article>
-
-                    <article>
-
-                        <span class="product-mark">TE</span>
-
-                        <h3>TenantEase</h3>
-
-                        <p>
-                            Property, tenant and rent management.
-                        </p>
-
-                        <a href="https://www.cynbit.in/products">
-                            Explore TenantEase ↗
-                        </a>
-
-                    </article>
-
-                    <article>
-
-                        <span class="product-mark">RE</span>
-
-                        <h3>Revio</h3>
-
-                        <p>
-                            AI-assisted customer review management.
-                        </p>
-
-                        <a href="https://www.cynbit.in/products">
-                            Explore Revio ↗
-                        </a>
-
-                    </article>
-
+                    <article><span class="product-mark">CS</span><h3>Cynbit Studio</h3><p>Career development and adaptive coding practice.</p><a href="https://www.cynbit.in/products">Explore Studio ↗</a></article>
+                    <article><span class="product-mark">TE</span><h3>TenantEase</h3><p>Property, tenant and rent management.</p><a href="https://www.cynbit.in/products">Explore TenantEase ↗</a></article>
+                    <article><span class="product-mark">RE</span><h3>Revio</h3><p>AI-assisted customer review management.</p><a href="https://www.cynbit.in/products">Explore Revio ↗</a></article>
                 </div>
-
-                <div class="internship">
-
-                    <div>
-
-                        <span class="eyebrow">LEARNING &amp; ENGINEERING</span>
-
-                        <h3>BitElevate</h3>
-
-                        <p>
-                            Explore Cynbit's remote engineering
-                            internship and training initiative.
-                        </p>
-
-                    </div>
-
-                    <a href="https://www.cynbit.in/bitelevate"
-                       class="button secondary">
-
-                        View official program ↗
-
-                    </a>
-
-                </div>
-
+                <div class="internship"><div><span class="eyebrow">LEARNING &amp; ENGINEERING</span><h3>BitElevate</h3><p>Explore Cynbit’s remote engineering internship and training initiative.</p></div><a class="button secondary" href="https://www.cynbit.in/bitelevate">View official program ↗</a></div>
             </div>
-
         </section>
-
-        <!-- Smart Project Advisor -->
-
         <section class="planner-section section" id="planner">
-
             <div class="container">
-
-                <span class="eyebrow">SMART PROJECT ADVISOR</span>
-
+                <span class="eyebrow">NEW · INTERACTIVE FEATURE</span>
                 <h2>Build your project blueprint.</h2>
-
                 <p class="description">
-                    Answer a few questions to receive a personalized
-                    service recommendation and project roadmap.
+                    Get a service recommendation and practical planning advice. No account required.
                 </p>
 
                 <div class="planner-layout">
-
-                    <aside class="planner-sidebar">
-
-                        <h3>From idea to project brief</h3>
-
-                        <p>
-                            Organize your requirements before
-                            discussing your project with the team.
-                        </p>
-
-                        <ol class="step-list">
-
-                            <li data-step="0" aria-current="step">
-
-                                <span>1</span>
-
-                                <div>
-                                    <strong>Business goals</strong>
-                                    <small>What do you want to achieve?</small>
-                                </div>
-
-                            </li>
-
-                            <li data-step="1">
-
-                                <span>2</span>
-
-                                <div>
-                                    <strong>Project details</strong>
-                                    <small>Budget, timeline and priorities</small>
-                                </div>
-
-                            </li>
-
-                            <li data-step="2">
-
-                                <span>3</span>
-
-                                <div>
-                                    <strong>Review and generate</strong>
-                                    <small>Optional contact details</small>
-                                </div>
-
-                            </li>
-
-                        </ol>
-
-                        <p class="privacy-note">
-                            Your project information stays in this browser.
-                            Use fictional information for the demonstration.
-                        </p>
-
-                    </aside>
-
-                    <div class="planner-card">
-
-                        <div class="progress-header">
-
-                            <span id="step-label">Step 1 of 3</span>
-
-                            <span id="progress-label">33%</span>
-
-                        </div>
-
-                        <progress id="progress-bar"
-                                  value="1"
-                                  max="3"
-                                  aria-label="Planner progress">
-
-                            1 of 3
-
-                        </progress>
-
-                        <form id="project-form" novalidate>
-
-                            <!-- Step 1 -->
-
-                            <fieldset class="form-step active">
-
-                                <legend>Business requirements</legend>
-
-                                <label for="goal">
-                                    What would you like to achieve?
-                                </label>
-
-                                <select id="goal" name="goal" required>
-
-                                    <option value="">Select your objective</option>
-
-                                    <option value="software">
-                                        Build a website or application
-                                    </option>
-
-                                    <option value="automation">
-                                        Automate business operations
-                                    </option>
-
-                                    <option value="cloud">
-                                        Improve existing infrastructure
-                                    </option>
-
-                                    <option value="marketing">
-                                        Grow online presence
-                                    </option>
-
-                                    <option value="unsure">
-                                        Not sure yet
-                                    </option>
-
-                                </select>
-
-                                <label for="stage">
-                                    Current project stage
-                                </label>
-
-                                <select id="stage" name="stage" required>
-
-                                    <option value="">Select project stage</option>
-
-                                    <option value="Idea">Idea</option>
-
-                                    <option value="Planning">Planning</option>
-
-                                    <option value="Development">
-                                        Development
-                                    </option>
-
-                                    <option value="Existing product">
-                                        Existing product
-                                    </option>
-
-                                </select>
-
-                                <div class="form-actions">
-
-                                    <button type="button"
-                                            class="button next-button">
-
-                                        Continue →
-
-                                    </button>
-
-                                </div>
-
-                            </fieldset>
-
-                            <!-- Step 2 -->
-
-                            <fieldset class="form-step">
-
-                                <legend>Project details</legend>
-
-                                <label for="budget">
-                                    Estimated budget
-                                </label>
-
-                                <select id="budget" name="budget" required>
-
-                                    <option value="">Select budget</option>
-
-                                    <option>Below ₹50,000</option>
-
-                                    <option>₹50,000 - ₹1,00,000</option>
-
-                                    <option>₹1,00,000 - ₹5,00,000</option>
-
-                                    <option>Above ₹5,00,000</option>
-
-                                    <option>To be discussed</option>
-
-                                </select>
-
-                                <label for="timeline">
-                                    Expected timeline
-                                </label>
-
-                                <select id="timeline" name="timeline" required>
-
-                                    <option value="">Select timeline</option>
-
-                                    <option>Within 1 month</option>
-
-                                    <option>1 - 3 months</option>
-
-                                    <option>3 - 6 months</option>
-
-                                    <option>Flexible</option>
-
-                                </select>
-
-                                <label for="priority">
-                                    Main project priority
-                                </label>
-
-                                <select id="priority" name="priority" required>
-
-                                    <option value="">Select a priority</option>
-
-                                    <option>Cost efficiency</option>
-
-                                    <option>Faster delivery</option>
-
-                                    <option>Performance</option>
-
-                                    <option>Security</option>
-
-                                    <option>Scalability</option>
-
-                                </select>
-
-                                <label for="requirements">
-                                    Additional requirements (optional)
-                                </label>
-
-                                <textarea id="requirements"
-                                          name="requirements"
-                                          rows="4"
-                                          maxlength="1000"
-                                          placeholder="Describe your project requirements..."></textarea>
-
-                                <p class="count" id="character-count">
-                                    0 / 1000
-                                </p>
-
-                                <div class="form-actions">
-
-                                    <button type="button"
-                                            class="button secondary back-button">
-
-                                        Back
-
-                                    </button>
-
-                                    <button type="button"
-                                            class="button next-button">
-
-                                        Continue →
-
-                                    </button>
-
-                                </div>
-
-                            </fieldset>
-
-                            <!-- Step 3 -->
-
-                            <fieldset class="form-step">
-
-                                <legend>Review and finish</legend>
-
-                                <div id="review-summary"
-                                     class="review"
-                                     aria-label="Selected project requirements">
-                                </div>
-
-                                <p class="field-note">
-                                    Contact details are optional.
-                                    Use fictional details in this prototype.
-                                </p>
-
-                                <label for="name">
-                                    Full name (optional)
-                                </label>
-
-                                <input type="text"
-                                       id="name"
-                                       name="name"
-                                       autocomplete="name"
-                                       maxlength="100">
-
-                                <label for="email">
-                                    Email address (optional)
-                                </label>
-
-                                <input type="email"
-                                       id="email"
-                                       name="email"
-                                       autocomplete="email">
-
-                                <label for="company">
-                                    Company name (optional)
-                                </label>
-
-                                <input type="text"
-                                       id="company"
-                                       name="company"
-                                       autocomplete="organization"
-                                       maxlength="100">
-
-                                <p class="privacy-note">
-                                    No information is transmitted by
-                                    this frontend demonstration.
-                                </p>
-
-                                <div class="form-actions">
-
-                                    <button type="button"
-                                            class="button secondary back-button">
-
-                                        Back
-
-                                    </button>
-
-                                    <button type="submit" class="button">
-
-                                        Generate recommendation
-
-                                    </button>
-
-                                </div>
-
-                            </fieldset>
-
-                        </form>
-
-                        <!-- Recommendation result -->
-
-                        <section id="result" hidden>
-
-                            <span class="result-label">
-                                PROJECT RECOMMENDATION
-                            </span>
-
-                            <h2 id="recommended-service" tabindex="-1"></h2>
-
-                            <p id="service-description"></p>
-
-                            <h3>Project summary</h3>
-
-                            <dl id="project-summary"></dl>
-
-                            <h3>Suggested next steps</h3>
-
-                            <ol id="next-steps"></ol>
-
-                            <div class="advice">
-
-                                <h3>Personalized planning advice</h3>
-
-                                <ul id="planning-advice"></ul>
-
+                <aside class="planner-sidebar" aria-label="Planner overview">
+                    <h3>From idea to project brief</h3>
+                    <p>Use the planner to organize your requirements before contacting the team.</p>
+                    <ol class="step-list">
+                        <li data-step="0" aria-current="step"><span>1</span><div><strong>Business goals</strong><small>What do you want to achieve?</small></div></li>
+                        <li data-step="1"><span>2</span><div><strong>Project details</strong><small>Budget, timeline and priorities</small></div></li>
+                        <li data-step="2"><span>3</span><div><strong>Review &amp; generate</strong><small>Optional contact details</small></div></li>
+                    </ol>
+                    <p class="privacy-note">Your answers stay in this browser session. Nothing is submitted until you explicitly choose to send an inquiry.</p>
+                </aside>
+                <div class="planner-card">
+
+                    <div class="progress-header">
+                        <span id="step-label">Step 1 of 3</span>
+                        <span id="progress-label">33%</span>
+                    </div>
+
+                    <progress id="progress-bar" aria-label="Planner progress" value="1" max="3">
+                        1 of 3
+                    </progress>
+
+                    <form id="project-form" novalidate>
+
+                        <fieldset class="form-step active">
+                            <legend>Business requirements</legend>
+
+                            <label for="goal">What would you like to achieve?</label>
+
+                            <select id="goal" name="goal" required>
+                                <option value="">Select your objective</option>
+                                <option value="automation">Automate business operations</option>
+                                <option value="software">Build a website or application</option>
+                                <option value="cloud">Improve existing infrastructure</option>
+                                <option value="marketing">Grow online presence</option>
+                                <option value="unsure">Not sure yet</option>
+                            </select>
+
+                            <label for="stage">Current project stage</label>
+
+                            <select id="stage" name="stage" required>
+                                <option value="">Select project stage</option>
+                                <option value="Idea">Idea</option>
+                                <option value="Planning">Planning</option>
+                                <option value="Development">Development</option>
+                                <option value="Existing product">Existing product</option>
+                            </select>
+
+                            <div class="form-actions">
+                                <button type="button" class="button next-button">
+                                    Continue
+                                </button>
                             </div>
+                        </fieldset>
 
-                            <p class="field-note">
-                                This is preliminary guidance.
-                                Budget ranges are illustrative and do not
-                                represent official Cynbit pricing.
+                        <fieldset class="form-step">
+                            <legend>Project details</legend>
+
+                            <label for="budget">Estimated budget</label>
+
+                            <select id="budget" name="budget" required>
+                                <option value="">Select budget</option>
+                                <option value="Below ₹50,000">Below ₹50,000</option>
+                                <option value="₹50,000 - ₹1,00,000">
+                                    ₹50,000 - ₹1,00,000
+                                </option>
+                                <option value="₹1,00,000 - ₹5,00,000">
+                                    ₹1,00,000 - ₹5,00,000
+                                </option>
+                                <option value="Above ₹5,00,000">Above ₹5,00,000</option>
+                                <option value="To be discussed">To be discussed</option>
+                            </select>
+
+                            <label for="timeline">Expected timeline</label>
+
+                            <select id="timeline" name="timeline" required>
+                                <option value="">Select timeline</option>
+                                <option value="Within 1 month">Within 1 month</option>
+                                <option value="1 - 3 months">1 - 3 months</option>
+                                <option value="3 - 6 months">3 - 6 months</option>
+                                <option value="Flexible">Flexible</option>
+                            </select>
+
+                            <label for="priority">Main project priority</label>
+                            <select id="priority" name="priority" required>
+                                <option value="">Select a priority</option>
+                                <option value="Cost efficiency">Cost efficiency</option>
+                                <option value="Faster delivery">Faster delivery</option>
+                                <option value="Performance">Performance</option>
+                                <option value="Security">Security</option>
+                                <option value="Scalability">Scalability</option>
+                            </select>
+                            <label for="requirements">Additional requirements (optional)</label>
+
+                            <textarea
+                                id="requirements"
+                                name="requirements"
+                                rows="4"
+                                maxlength="1000"
+                                placeholder="Briefly describe your project..."
+                            ></textarea>
+                            <p class="count" id="character-count">0 / 1000</p>
+
+                            <div class="form-actions">
+                                <button type="button" class="button secondary back-button">
+                                    Back
+                                </button>
+
+                                <button type="button" class="button next-button">
+                                    Continue
+                                </button>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-step">
+                            <legend>Review and finish</legend>
+                            <div id="review-summary" class="review" aria-label="Your selected requirements"></div>
+                            <p class="field-note">Contact details are optional and included only in your own brief.</p>
+
+                            <label for="name">Full name (optional)</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                autocomplete="name"
+                                maxlength="100"
+                            >
+
+                            <label for="email">Email address (optional)</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                            >
+
+                            <label for="company">Company name (optional)</label>
+
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                autocomplete="organization"
+                                maxlength="100"
+                            >
+
+                            <p class="privacy-note">
+                                Your information stays in your browser.
+                                The planner stays local until you choose to send a verified inquiry.
                             </p>
 
                             <div class="form-actions">
-
-                                <button type="button"
-                                        class="button secondary"
-                                        id="edit-button">
-
-                                    Edit answers
-
+                                <button type="button" class="button secondary back-button">
+                                    Back
                                 </button>
 
-                                <button type="button"
-                                        class="button secondary"
-                                        id="copy-button">
-
-                                    Copy brief
-
+                                <button type="submit" class="button">
+                                    Generate recommendation
                                 </button>
-
-                                <button type="button"
-                                        class="button"
-                                        id="download-button">
-
-                                    Download project brief
-
-                                </button>
-
                             </div>
+                        </fieldset>
+                    </form>
 
-                            <div class="result-links">
+                    <section id="result" hidden>
+                        <span class="result-label">Project recommendation</span>
 
-                                <a href="#contact"
-                                   class="button"
-                                   id="send-brief-link">
+                        <h2 id="recommended-service" tabindex="-1"></h2>
+                        <p id="service-description"></p>
 
-                                    Send this brief →
+                        <h3>Project summary</h3>
+                        <dl id="project-summary"></dl>
 
-                                </a>
+                        <h3>Suggested next steps</h3>
+                        <ol id="next-steps"></ol>
+                        <div class="advice">
+                            <h3>Personalized planning advice</h3>
+                            <ul id="planning-advice"></ul>
+                        </div>
+                        <p class="field-note">This is preliminary guidance. Budget ranges are illustrative, not official prices or delivery commitments.</p>
 
-                                <button type="button"
-                                        class="service-link"
-                                        id="reset-button">
+                        <div class="form-actions">
+                            <button type="button" class="button secondary" id="edit-button">Edit answers</button>
+                            <button type="button" class="button secondary" id="copy-button">Copy brief</button>
 
-                                    Start again
-
-                                </button>
-
-                            </div>
-
-                            <p id="status" role="status"></p>
-
-                        </section>
-
-                        <noscript>
-                            Please enable JavaScript to use the project advisor.
-                        </noscript>
-
-                    </div>
-
+                            <button type="button" class="button" id="download-button">
+                                Download project brief
+                            </button>
+                        </div>
+                        <div class="result-links">
+                            <a class="button" href="#contact" id="send-brief-link">Send this brief →</a>
+                            <button type="button" class="service-link" id="reset-button">Start again</button>
+                        </div>
+                        <p id="status" role="status"></p>
+                    </section>
+                    <noscript>Enable JavaScript to use the planner.</noscript>
                 </div>
-
+                </div>
             </div>
-
         </section>
-
-        <!-- Development process -->
 
         <section class="section container" id="process">
-
             <span class="eyebrow">OUR APPROACH</span>
-
             <h2>From discovery to delivery.</h2>
-
-            <p class="description">
-                A structured approach to planning and developing
-                technology solutions.
-            </p>
-
+            <p class="description">The advisor supports the first part of the engineering lifecycle. The remaining stages require a real consultation.</p>
             <div class="process-grid">
-
-                <article>
-
-                    <span>01</span>
-
-                    <h3>Discover</h3>
-
-                    <p>
-                        Understand business challenges and
-                        project requirements.
-                    </p>
-
-                    <a href="#planner">Try the advisor →</a>
-
-                </article>
-
-                <article>
-
-                    <span>02</span>
-
-                    <h3>Design</h3>
-
-                    <p>
-                        Plan the architecture, project scope
-                        and user experience.
-                    </p>
-
-                </article>
-
-                <article>
-
-                    <span>03</span>
-
-                    <h3>Build &amp; Test</h3>
-
-                    <p>
-                        Implement the solution and validate
-                        technical requirements.
-                    </p>
-
-                </article>
-
-                <article>
-
-                    <span>04</span>
-
-                    <h3>Deploy &amp; Evolve</h3>
-
-                    <p>
-                        Release, monitor and improve
-                        the application.
-                    </p>
-
-                </article>
-
+                <article><span>01</span><h3>Discover</h3><p>Clarify the business challenge and technical needs.</p><a href="#planner">Try the advisor →</a></article>
+                <article><span>02</span><h3>Design</h3><p>Agree on the architecture, scope and user experience.</p></article>
+                <article><span>03</span><h3>Build &amp; test</h3><p>Implement the solution and validate requirements.</p></article>
+                <article><span>04</span><h3>Deploy &amp; evolve</h3><p>Release, monitor and improve the solution.</p></article>
             </div>
-
         </section>
-
-        <!-- Contact section -->
-
         <section class="contact-section section" id="contact">
-
             <div class="container">
-
                 <span class="eyebrow">CONTACT &amp; CONSULTATION</span>
-
-                <h2>Let's start a conversation.</h2>
-
-                <p class="description">
-                    Connect with the right team or try our
-                    email verification and project inquiry demonstration.
-                </p>
-
+                <h2>Let’s start a conversation.</h2>
+                <p class="description">Find the right team, or try the email verification and inquiry workflow with sample data.</p>
                 <div class="contact-grid">
-
                     <aside class="contact-options">
-
                         <h3>Connect directly</h3>
-
-                        <p>
-                            Select a contact option to open
-                            your preferred application.
-                        </p>
-
-                        <a class="quick-contact"
-                           href="mailto:opportunities@cynbit.in">
-
-                            <span class="contact-icon" aria-hidden="true">✉</span>
-
-                            <span>
-                                <strong>Project inquiries</strong>
-                                <small>opportunities@cynbit.in</small>
-                            </span>
-
-                            <span aria-hidden="true">↗</span>
-
-                        </a>
-
-                        <a class="quick-contact"
-                           href="mailto:support@cynbit.in">
-
-                            <span class="contact-icon" aria-hidden="true">✉</span>
-
-                            <span>
-                                <strong>Customer support</strong>
-                                <small>support@cynbit.in</small>
-                            </span>
-
-                            <span aria-hidden="true">↗</span>
-
-                        </a>
-
-                        <a class="quick-contact"
-                           href="tel:+918947962667">
-
-                            <span class="contact-icon" aria-hidden="true">☎</span>
-
-                            <span>
-                                <strong>Call the team</strong>
-                                <small>+91 89479 62667</small>
-                            </span>
-
-                            <span aria-hidden="true">↗</span>
-
-                        </a>
-
-                        <a class="quick-contact"
-                           href="tel:+917891209777">
-
-                            <span class="contact-icon" aria-hidden="true">☎</span>
-
-                            <span>
-                                <strong>Alternate phone</strong>
-                                <small>+91 78912 09777</small>
-                            </span>
-
-                            <span aria-hidden="true">↗</span>
-
-                        </a>
-
-                        <div class="contact-address">
-
-                            <strong>Engineering hub</strong>
-
-                            <p>
-                                32/115 Pratap Nagar,
-                                Jaipur, Rajasthan 302033
-                            </p>
-
-                            <a href="https://www.cynbit.in/contact">
-                                Official contact details ↗
-                            </a>
-
-                        </div>
-
-                        <!-- Frequently asked questions -->
-
-                        <details>
-
-                            <summary>
-                                Do I need an account?
-                            </summary>
-
-                            <p>
-                                No. The project advisor does not require
-                                an account. The inquiry form demonstrates
-                                an email verification workflow.
-                            </p>
-
-                        </details>
-
-                        <details>
-
-                            <summary>
-                                What happens to my information?
-                            </summary>
-
-                            <p>
-                                Sample inquiries remain in this browser tab.
-                                They are cleared when the page is refreshed.
-                                No email is sent by this demonstration.
-                            </p>
-
-                        </details>
-
+                        <p>Tap any contact option to open your preferred app.</p>
+                        <a class="quick-contact" href="mailto:opportunities@cynbit.in"><span class="contact-icon" aria-hidden="true">✉</span><span><strong>Project inquiries</strong><small>opportunities@cynbit.in</small></span><span aria-hidden="true">↗</span></a>
+                        <a class="quick-contact" href="mailto:support@cynbit.in"><span class="contact-icon" aria-hidden="true">✉</span><span><strong>Support</strong><small>support@cynbit.in</small></span><span aria-hidden="true">↗</span></a>
+                        <a class="quick-contact" href="tel:+918947962667"><span class="contact-icon" aria-hidden="true">☎</span><span><strong>Call the team</strong><small>+91 89479 62667</small></span><span aria-hidden="true">↗</span></a>
+                        <a class="quick-contact" href="tel:+917891209777"><span class="contact-icon" aria-hidden="true">☎</span><span><strong>Alternate phone</strong><small>+91 78912 09777</small></span><span aria-hidden="true">↗</span></a>
+                        <div class="contact-address"><strong>Engineering hub</strong><p>32/115 Pratap Nagar, Jaipur, Rajasthan 302033</p><a href="https://www.cynbit.in/contact">Official contact details ↗</a></div>
+                        <details><summary>Do I need an account?</summary><p>No. The advisor and direct contact links do not require an account. This demo simulates an email verification step before submission.</p></details>
+                        <details><summary>What happens to my information?</summary><p>This single-file demo keeps sample inquiries in memory until the page is refreshed. No email or inquiry is transmitted by the demo. Use fictional details only.</p></details>
                     </aside>
-
-                    <!-- Email verification and inquiry form -->
-
                     <div class="contact-card">
-
-                        <div class="contact-card-head">
-
-                            <div>
-
-                                <span class="eyebrow">
-                                    DEMO · VERIFIED INQUIRY
-                                </span>
-
-                                <h3>Tell us about your project</h3>
-
-                            </div>
-
-                            <span class="contact-lock" aria-hidden="true">✓</span>
-
-                        </div>
-
-                        <p class="contact-mode" id="contact-mode">
-                            Starting the local demonstration...
-                        </p>
-
-                        <ol class="contact-steps" aria-label="Inquiry steps">
-
-                            <li id="c-step1" aria-current="step">
-                                1. Email
-                            </li>
-
-                            <li id="c-step2">
-                                2. Verify
-                            </li>
-
-                            <li id="c-step3">
-                                3. Submit
-                            </li>
-
-                        </ol>
-
-                        <!-- Request verification code -->
-
+                        <div class="contact-card-head"><div><span class="eyebrow">DEMO · VERIFIED INQUIRY</span><h3>Tell us about your project</h3></div><span class="contact-lock" aria-hidden="true">✓</span></div>
+                        <p class="contact-mode" id="contact-mode">Starting the local demonstration…</p>
+                        <ol class="contact-steps" aria-label="Inquiry steps"><li id="c-step1" aria-current="step">1. Email</li><li id="c-step2">2. Verify</li><li id="c-step3">3. Submit</li></ol>
                         <form id="otp-request">
-
-                            <label for="contact-email">
-                                Your email address
-                            </label>
-
-                            <input type="email"
-                                   id="contact-email"
-                                   autocomplete="email"
-                                   maxlength="254"
-                                   placeholder="you@example.com"
-                                   required>
-
-                            <label class="consent">
-
-                                <input type="checkbox"
-                                       id="otp-consent"
-                                       required>
-
-                                <span>
-                                    I agree to generate a simulated
-                                    verification code for this demonstration.
-                                </span>
-
-                            </label>
-
-                            <button type="submit"
-                                    class="button contact-wide">
-
-                                Generate demo code →
-
-                            </button>
-
+                            <label for="contact-email">Your email address</label><input id="contact-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+                            <label class="consent"><input type="checkbox" id="otp-consent" required><span>I agree to generate a simulated verification code for this demonstration.</span></label>
+                            <button class="button contact-wide" type="submit">Generate demo code →</button>
                         </form>
-
-                        <!-- Verify OTP -->
-
                         <form id="otp-verify" hidden>
-
                             <p id="otp-destination" class="field-note"></p>
-
-                            <label for="otp-code">
-                                Six-digit verification code
-                            </label>
-
-                            <input type="text"
-                                   id="otp-code"
-                                   inputmode="numeric"
-                                   autocomplete="one-time-code"
-                                   pattern="[0-9]{6}"
-                                   maxlength="6"
-                                   placeholder="000000"
-                                   required>
-
+                            <label for="otp-code">Six-digit verification code</label><input id="otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
                             <p id="demo-code" class="demo-code" hidden></p>
-
-                            <button type="submit"
-                                    class="button contact-wide">
-
-                                Verify email
-
-                            </button>
-
-                            <div class="contact-row">
-
-                                <button type="button"
-                                        class="service-link"
-                                        id="change-email">
-
-                                    Change email
-
-                                </button>
-
-                                <button type="button"
-                                        class="service-link"
-                                        id="resend-code">
-
-                                    Resend code
-
-                                </button>
-
-                            </div>
-
+                            <button type="submit" class="button contact-wide">Verify email</button><div class="contact-row"><button type="button" id="change-email" class="service-link">Change email</button><button type="button" id="resend-code" class="service-link">Resend code</button></div>
                         </form>
-
-                        <!-- Customer inquiry form -->
-
                         <form id="inquiry-form" hidden>
-
                             <p class="verified-label" id="verified-email"></p>
-
-                            <label for="inquiry-name">
-                                Full name
-                            </label>
-
-                            <input type="text"
-                                   id="inquiry-name"
-                                   autocomplete="name"
-                                   maxlength="100"
-                                   required>
-
-                            <label for="inquiry-service">
-                                Service needed
-                            </label>
-
-                            <select id="inquiry-service" required>
-
-                                <option value="">Select service</option>
-
-                                <option>AI &amp; Automation</option>
-
-                                <option>Software Development</option>
-
-                                <option>Cloud Solutions</option>
-
-                                <option>Digital Marketing</option>
-
-                                <option>Technology Consultation</option>
-
-                                <option>Other</option>
-
-                            </select>
-
-                            <label for="inquiry-message">
-                                Project requirements
-                            </label>
-
-                            <textarea id="inquiry-message"
-                                      rows="5"
-                                      minlength="10"
-                                      maxlength="4000"
-                                      placeholder="Describe your business requirements..."
-                                      required></textarea>
-
-                            <label class="consent">
-
-                                <input type="checkbox"
-                                       id="inquiry-consent"
-                                       required>
-
-                                <span>
-                                    I understand this is a local demonstration.
-                                    I am using fictional information only.
-                                </span>
-
-                            </label>
-
-                            <button type="submit"
-                                    class="button contact-wide">
-
-                                Submit sample inquiry →
-
-                            </button>
-
-                            <button type="button"
-                                    class="service-link"
-                                    id="restart-verification">
-
-                                Use another email
-
-                            </button>
-
+                            <label for="inquiry-name">Full name</label><input id="inquiry-name" autocomplete="name" maxlength="100" required>
+                            <label for="inquiry-service">Service needed</label><select id="inquiry-service" required><option value="">Select service</option><option>AI &amp; Automation</option><option>Software Development</option><option>Cloud Solutions</option><option>Digital Marketing</option><option>Technology Consultation</option><option>Other</option></select>
+                            <label for="inquiry-message">Project requirements</label><textarea id="inquiry-message" rows="5" minlength="10" maxlength="4000" required placeholder="Describe your business needs…"></textarea>
+                            <label class="consent"><input type="checkbox" id="inquiry-consent" required><span>I understand this is a local demonstration. I am using fictional information only.</span></label>
+                            <button class="button contact-wide" type="submit">Submit sample inquiry →</button><button class="service-link" type="button" id="restart-verification">Use another email</button>
                         </form>
-
-                        <!-- Submission confirmation -->
-
-                        <div id="inquiry-success" hidden>
-
-                            <div class="success-icon" aria-hidden="true">
-                                ✓
-                            </div>
-
-                            <h3>Inquiry received</h3>
-
-                            <p id="inquiry-receipt"></p>
-
-                            <p class="field-note">
-                                Your sample inquiry has been added to
-                                the demo inbox. Nothing was sent to Cynbit.
-                            </p>
-
-                            <button type="button"
-                                    id="new-inquiry"
-                                    class="button secondary">
-
-                                Start another inquiry
-
-                            </button>
-
-                        </div>
-
-                        <p id="contact-status"
-                           role="status"
-                           aria-live="polite"></p>
-
+                        <div id="inquiry-success" hidden><div class="success-icon" aria-hidden="true">✓</div><h3>Inquiry received</h3><p id="inquiry-receipt"></p><p class="field-note">Your sample inquiry was added to the demo inbox below. Nothing was sent to Cynbit.</p><button id="new-inquiry" class="button secondary" type="button">Start another inquiry</button></div>
+                        <p id="contact-status" role="status" aria-live="polite"></p>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
-
-        <!-- Demo admin dashboard -->
-
         <section class="container demo-inbox" id="demo-inbox">
-
-            <details id="demo-inbox-details">
-
-                <summary>
-                    View demo admin inbox
-                </summary>
-
-                <p class="field-note">
-                    This dashboard is a frontend demonstration.
-                    Sample data is stored temporarily in this browser tab.
-                    Real customer records require a secure backend.
-                </p>
-
-                <div class="admin-metrics">
-
-                    <div class="admin-metric">
-
-                        <strong id="local-visits">0</strong>
-
-                        <span>Contact opens</span>
-
-                    </div>
-
-                    <div class="admin-metric">
-
-                        <strong id="local-requests">0</strong>
-
-                        <span>Code requests</span>
-
-                    </div>
-
-                    <div class="admin-metric">
-
-                        <strong id="local-verified">0</strong>
-
-                        <span>Simulated verifications</span>
-
-                    </div>
-
-                </div>
-
-                <p id="local-alert">
-                   class="field-note.
-                   role="status">
-
-
-                </p>
-
-                <div id="local-inbox"></div>
-
-            </details>
-
+          <details id="demo-inbox-details">
+            <summary>View demo admin inbox</summary>
+            <p class="field-note">Simulated admin view, not a secure admin area. All sample data is held in this tab only and cleared by refreshing. The full-stack release has password protection and server-side email verification.</p>
+            <div class="admin-metrics">
+              <div class="admin-metric"><strong id="local-visits">0</strong><span>Contact opens</span></div>
+              <div class="admin-metric"><strong id="local-requests">0</strong><span>Code requests</span></div>
+              <div class="admin-metric"><strong id="local-verified">0</strong><span>Simulated verifications</span></div>
+            </div>
+            <p id="local-alert" role="status" class="field-note">No new inquiries.</p>
+            <div id="local-inbox"></div>
+          </details>
         </section>
-
     </main>
 
-    <!-- Footer -->
-
     <footer class="footer">
-
         <div class="container">
-
-            <p>
-                <strong>Cynbit Technologies</strong>
-                | Website Improvement Assessment
-            </p>
-
-            <p>
-                <a href="https://www.cynbit.in/">Official website</a>
-                ·
-                <a href="https://www.cynbit.in/services">Services</a>
-                ·
-                <a href="https://www.cynbit.in/careers">Careers</a>
-                ·
-                <a href="#contact">Contact</a>
-            </p>
-
-            <p>
-                Independent assessment prototype.
-                Not an official Cynbit website.
-                ·
-                <a href="#demo-inbox">Demo inbox</a>
-            </p>
-
+            <p><strong>Cynbit</strong> | Website improvement assessment</p>
+            <p><a href="https://www.cynbit.in/">Official site</a> · <a href="https://www.cynbit.in/services">Services</a> · <a href="https://www.cynbit.in/careers">Careers</a></p>
+            <p>Independent assessment prototype. Not an official Cynbit website. · <a href="#demo-inbox">Demo inbox</a></p>
         </div>
-
     </footer>
 
-</body>
+<script>
+"use strict";
 
+const services = {
+    automation: {
+        name: "AI & Automation",
+        description: "Identify repetitive business tasks that can be automated.",
+        steps: ["Map repetitive tasks and current workflows.", "Review data sources and integrations.", "Build and evaluate an automation prototype."]
+    },
+    software: {
+        name: "Software Development",
+        description: "Plan a custom website or application around your business and users.",
+        steps: ["Document functional requirements and user needs.", "Prepare wireframes and an application architecture.", "Develop and test an initial working product."]
+    },
+    cloud: {
+        name: "Cloud Solutions",
+        description: "Review infrastructure and plan improvements to reliability and scalability.",
+        steps: ["Assess existing infrastructure and workloads.", "Define reliability, security and capacity requirements.", "Prepare an infrastructure improvement plan."]
+    },
+    marketing: {
+        name: "Digital Marketing",
+        description: "Plan a digital strategy aligned with your audience and business objectives.",
+        steps: ["Review your existing digital presence.", "Identify target customers and marketing objectives.", "Prepare a campaign and measurement plan."]
+    },
+    unsure: {
+        name: "Technology Consultation",
+        description: "A discovery consultation can help identify a suitable technology solution.",
+        steps: ["Discuss current business challenges.", "Identify technical and operational requirements.", "Agree on an initial project scope."]
+    }
+};
+
+// Each selected requirement contributes its own planning advice.
+const stageAdvice = {
+    Idea: "Start with a feasibility review and define the problem you want to solve.",
+    Planning: "Agree on requirements and acceptance criteria before development.",
+    Development: "Review work completed so far and identify the remaining tasks.",
+    "Existing product": "Audit the existing system before proposing changes."
+};
+const budgetAdvice = {
+    "Below ₹50,000": "Prioritize essential features and discuss a small initial scope.",
+    "₹50,000 - ₹1,00,000": "Separate essential features from optional enhancements to manage costs.",
+    "₹1,00,000 - ₹5,00,000": "Discuss phased delivery and reserve a portion of the budget for testing and support.",
+    "Above ₹5,00,000": "Agree on milestones and review the cost of development, integration and maintenance.",
+    "To be discussed": "Request an estimate after the scope and technical requirements are understood."
+};
+const timelineAdvice = {
+    "Within 1 month": "Confirm whether a reduced initial scope is feasible within your requested timeline.",
+    "1 - 3 months": "Divide the work into milestones and confirm dependencies with the team.",
+    "3 - 6 months": "Allow time for design, development, testing and stakeholder feedback.",
+    Flexible: "Finalize the scope before agreeing on delivery dates."
+};
+const priorityAdvice = {
+    "Cost efficiency": "Compare essential features against implementation and maintenance costs.",
+    "Faster delivery": "Focus on a minimum viable product before adding optional features.",
+    Performance: "Define measurable performance targets and test against them.",
+    Security: "Discuss access control, data protection and security testing.",
+    Scalability: "Plan for future growth in users, data and features."
+};
+
+function createProjectBrief(data) {
+    const service = Object.hasOwn(services, data.goal) ? services[data.goal] : services.unsure;
+    return {
+        ...data,
+        service: service.name,
+        description: service.description,
+        nextSteps: [...service.steps],
+        advice: [stageAdvice[data.stage], budgetAdvice[data.budget],
+            timelineAdvice[data.timeline], priorityAdvice[data.priority]].filter(Boolean)
+    };
+}
+
+function summaryFields(brief) {
+    return [
+        ["Business objective", brief.goalLabel],
+        ["Project stage", brief.stage],
+        ["Budget preference", brief.budget],
+        ["Expected timeline", brief.timeline],
+        ["Main priority", brief.priority],
+        ["Requirements", brief.requirements || "Not specified"],
+        ["Full name", brief.name], ["Email", brief.email], ["Company", brief.company]
+    ].filter(([, value]) => Boolean(value));
+}
+
+function formatProjectBrief(brief) {
+    return [
+        "CYNBIT - PROJECT BRIEF", "======================", "",
+        `Recommended service: ${brief.service}`, brief.description, "",
+        ...summaryFields(brief).map(([label, value]) => `${label}: ${value}`), "",
+        "SUGGESTED NEXT STEPS",
+        ...brief.nextSteps.map((step, index) => `${index + 1}. ${step}`), "",
+        "PERSONALIZED PLANNING ADVICE", ...brief.advice.map(item => `- ${item}`), "",
+        "Consultation: https://www.cynbit.in/contact", "",
+        "Independent prototype. Preliminary guidance only; scope, price and delivery require consultation."
+    ].join("\n");
+}
+
+// Export the pure functions for automated tests without affecting browser use.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { createProjectBrief, formatProjectBrief };
+}
+
+if (typeof document !== "undefined") {
+    initializePlanner();
+}
+
+function initializePlanner() {
+    const get = id => document.getElementById(id);
+    const form = get("project-form");
+    const steps = Array.from(document.querySelectorAll(".form-step"));
+    const indicators = document.querySelectorAll(".step-list li");
+    const result = get("result");
+    const status = get("status");
+    let currentStep = 0;
+    let projectBrief = null;
+
+    function getProjectData() {
+        const value = id => get(id).value.trim();
+        return {
+            goal: value("goal"), goalLabel: get("goal").selectedOptions[0].textContent.trim(),
+            stage: value("stage"), budget: value("budget"), timeline: value("timeline"),
+            priority: value("priority"), requirements: value("requirements"),
+            name: value("name"), email: value("email"), company: value("company")
+        };
+    }
+
+    function updateProgress(completed = false) {
+        get("progress-bar").value = completed ? steps.length : currentStep + 1;
+        get("step-label").textContent = completed ? "Completed" : `Step ${currentStep + 1} of ${steps.length}`;
+        get("progress-label").textContent = `${Math.round((completed ? steps.length : currentStep + 1) / steps.length * 100)}%`;
+        indicators.forEach((item, index) => {
+            item.classList.toggle("done", completed || index < currentStep);
+            if (!completed && index === currentStep) item.setAttribute("aria-current", "step");
+            else item.removeAttribute("aria-current");
+        });
+    }
+
+    function showStep(index, focus = true) {
+        if (index < 0 || index >= steps.length) return;
+        currentStep = index;
+        steps.forEach((step, position) => {
+            step.classList.toggle("active", position === index);
+            step.disabled = position !== index;
+        });
+        if (index === steps.length - 1) {
+            const review = get("review-summary");
+            review.replaceChildren();
+            summaryFields(getProjectData()).slice(0, 5).forEach(([label, value]) => {
+                const line = document.createElement("p");
+                const title = document.createElement("strong");
+                title.textContent = `${label}: `;
+                line.append(title, document.createTextNode(value));
+                review.append(line);
+            });
+        }
+        updateProgress();
+        if (focus) steps[index].querySelector("input, select, textarea")?.focus();
+    }
+
+    function validateStep() {
+        for (const field of steps[currentStep].querySelectorAll("input, select, textarea")) {
+            if (!field.reportValidity()) return false;
+        }
+        return true;
+    }
+
+    function renderList(id, items) {
+        const list = get(id);
+        list.replaceChildren();
+        items.forEach(text => {
+            const item = document.createElement("li");
+            item.textContent = text;
+            list.append(item);
+        });
+    }
+
+    function displayResult(brief) {
+        get("recommended-service").textContent = brief.service;
+        get("service-description").textContent = brief.description;
+        const summary = get("project-summary");
+        summary.replaceChildren();
+        summaryFields(brief).forEach(([label, value]) => {
+            const term = document.createElement("dt");
+            const detail = document.createElement("dd");
+            term.textContent = label;
+            detail.textContent = value;
+            summary.append(term, detail);
+        });
+        renderList("next-steps", brief.nextSteps);
+        renderList("planning-advice", brief.advice);
+        form.hidden = true;
+        result.hidden = false;
+        updateProgress(true);
+        status.textContent = "Your project brief is ready.";
+        get("recommended-service").focus();
+    }
+
+    document.querySelectorAll(".next-button").forEach(button => {
+        button.addEventListener("click", () => {
+            if (validateStep()) showStep(currentStep + 1);
+        });
+    });
+    document.querySelectorAll(".back-button").forEach(button => {
+        button.addEventListener("click", () => showStep(currentStep - 1));
+    });
+    document.querySelectorAll("[data-goal]").forEach(button => {
+        button.addEventListener("click", () => {
+            get("goal").value = button.dataset.goal;
+            projectBrief = null;
+            result.querySelector(".manual-copy")?.remove();
+            result.hidden = true;
+            form.hidden = false;
+            status.textContent = "";
+            showStep(0);
+            get("planner").scrollIntoView({ block: "start" });
+        });
+    });
+
+    get("requirements").addEventListener("input", () => {
+        get("character-count").textContent = `${get("requirements").value.length} / 1000`;
+    });
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!validateStep()) return;
+        if (currentStep < steps.length - 1) {
+            showStep(currentStep + 1);
+            return;
+        }
+        for (let index = 0; index < steps.length; index++) {
+            showStep(index, false);
+            if (!validateStep()) return;
+        }
+        projectBrief = createProjectBrief(getProjectData());
+        displayResult(projectBrief);
+    });
+
+    get("send-brief-link").addEventListener("click", () => {
+        if (!projectBrief) return;
+        document.dispatchEvent(new CustomEvent("planner:brief", { detail: {
+            name: projectBrief.name, email: projectBrief.email, service: projectBrief.service,
+            message: formatProjectBrief(projectBrief)
+        }}));
+    });
+
+    get("edit-button").addEventListener("click", () => {
+        projectBrief = null;
+        result.querySelector(".manual-copy")?.remove();
+        result.hidden = true;
+        form.hidden = false;
+        status.textContent = "";
+        showStep(0);
+    });
+
+    get("download-button").addEventListener("click", () => {
+        if (!projectBrief) return;
+        const file = new Blob([formatProjectBrief(projectBrief)], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "cynbit-project-brief.txt";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = "Project brief download requested.";
+    });
+
+    get("copy-button").addEventListener("click", async () => {
+        if (!projectBrief) return;
+        try {
+            if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(formatProjectBrief(projectBrief));
+            status.textContent = "Project brief copied.";
+        } catch {
+            const field = document.createElement("textarea");
+            field.value = formatProjectBrief(projectBrief);
+            field.setAttribute("readonly", "");
+            field.setAttribute("aria-label", "Project brief to copy manually");
+            const old = result.querySelector(".manual-copy");
+            if (old) old.remove();
+            field.className = "manual-copy";
+            result.append(field);
+            field.select();
+            status.textContent = "Automatic copying is unavailable. Press Ctrl+C or use your device's copy command.";
+        }
+    });
+
+    get("reset-button").addEventListener("click", () => {
+        form.reset();
+        projectBrief = null;
+        result.querySelector(".manual-copy")?.remove();
+        result.hidden = true;
+        form.hidden = false;
+        get("project-summary").replaceChildren();
+        get("next-steps").replaceChildren();
+        get("planning-advice").replaceChildren();
+        result.querySelector(".manual-copy")?.remove();
+        get("character-count").textContent = "0 / 1000";
+        status.textContent = "";
+        showStep(0);
+    });
+
+    showStep(0, false);
+}
+
+</script>
+<script>
+'use strict';
+const c = id => document.getElementById(id);
+let challengeId = '', proof = '', verifiedEmail = '', demoMode = false;
+let busy = false, preparedBrief = null;
+const statusBox = c('contact-status');
+function status(message, error=false) { statusBox.textContent=message; statusBox.classList.toggle('error',error); }
+// Offline simulation only: no network requests, no persistent storage.
+const local = {visits:0, requests:0, verified:0, challenge:null, proof:null, inquiries:[]};
+function updateDemoInbox() {
+    for (const field of ['visits','requests','verified']) c('local-'+field).textContent=local[field];
+    const inbox=c('local-inbox'); inbox.replaceChildren();
+    for (const item of local.inquiries.slice().reverse()) {
+        const article=document.createElement('article'); article.className='inbox-item';
+        for (const [tag,text] of [['h3',item.service+' · '+item.name],['p',item.email],['p',item.message],['p','Reference: '+item.id],['p','Notification simulated; no email sent.']]) {
+            const node=document.createElement(tag); node.textContent=text; article.append(node);
+        }
+        const label=document.createElement('label'); label.textContent='Inquiry status';
+        const select=document.createElement('select');
+        for (const value of ['New','In progress','Resolved']) select.add(new Option(value,value));
+        select.value=item.status; select.addEventListener('change',()=>{item.status=select.value;});
+        label.append(select); article.append(label); inbox.append(article);
+    }
+    if (!local.inquiries.length) inbox.textContent='No sample inquiries yet.';
+}
+async function api(path, data={}) {
+    const now=Date.now();
+    if(path==='config') return {demo:true};
+    if(path==='visit') { local.visits++; updateDemoInbox(); return {}; }
+    if(path==='otp/request') {
+        if(!data.consent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error('Enter a valid sample email and give consent.');
+        if(local.challenge && local.challenge.email===data.email && now-local.challenge.created<60000) throw new Error('Please wait 60 seconds before requesting another code.');
+        const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+        local.challenge={id:String(now),email:data.email,code,created:now,attempts:0}; local.proof=null; local.requests++; updateDemoInbox();
+        return {challengeId:local.challenge.id,demoCode:code};
+    }
+    if(path==='otp/verify') {
+        const x=local.challenge;
+        if(!x || x.id!==data.challengeId || now-x.created>600000 || x.attempts>=5) throw new Error('Demo code expired or attempt limit reached. Request a new code.');
+        x.attempts++;
+        if(x.code!==data.code) throw new Error('Incorrect demo code. Try again.');
+        local.challenge=null; local.proof={token:String(now),email:x.email,created:now}; local.verified++; updateDemoInbox();
+        return {proof:local.proof.token,email:x.email};
+    }
+    if(path==='inquiries') {
+        if(!local.proof || data.proof!==local.proof.token || data.email!==local.proof.email || now-local.proof.created>1800000) throw new Error('Verify your sample email again.');
+        if(!data.consent || !data.name.trim() || !data.service || data.message.trim().length<10) throw new Error('Complete all required fields using sample information.');
+        const id='DEMO-'+String(now).slice(-8);
+        local.inquiries.push({id,email:data.email,name:data.name,service:data.service,message:data.message,status:'New'}); local.proof=null;
+        updateDemoInbox(); c('local-alert').textContent='New sample inquiry received: '+id;
+        return {id};
+    }
+    throw new Error('Unavailable demo operation.');
+}
+function showContactStep(step) {
+    for (const [i,id] of ['otp-request','otp-verify','inquiry-form','inquiry-success'].entries()) c(id).hidden=i!==step-1;
+    for(let i=1;i<=3;i++) { const item=c('c-step'+i); if(i===Math.min(step,3)) item.setAttribute('aria-current','step'); else item.removeAttribute('aria-current'); }
+}
+async function run(button, action) {
+    if(busy) return;
+    busy=true; button.disabled=true; status('');
+    try { await action(); } catch(error) { status(error.message||'Unable to connect to the inquiry service.',true); }
+    finally { busy=false; button.disabled=false; }
+}
+async function requestCode() {
+    const email=c('contact-email').value.trim();
+    const result=await api('otp/request',{email,consent:c('otp-consent').checked});
+    challengeId=result.challengeId; proof=''; c('otp-code').value='';
+    c('otp-destination').textContent=demoMode?'Simulated code for '+email:'A code was sent to '+email+'. It expires in 10 minutes.';
+    c('demo-code').hidden=!demoMode; c('demo-code').textContent=demoMode?'Demo only — code: '+result.demoCode:'';
+    showContactStep(2); c('otp-code').focus(); status(demoMode?'No email was sent in local demo mode.':'Verification email requested successfully.');
+}
+c('otp-request').addEventListener('submit',event=>{event.preventDefault();run(event.submitter||c('otp-request').querySelector('button'),requestCode);});
+c('resend-code').addEventListener('click',event=>run(event.currentTarget,requestCode));
+function resetVerification(clear=false) { challengeId=''; proof=''; verifiedEmail=''; c('otp-code').value=''; c('demo-code').hidden=true; if(clear){c('otp-request').reset();c('inquiry-form').reset();preparedBrief=null;} showContactStep(1); status(''); c('contact-email').focus(); }
+c('change-email').addEventListener('click',()=>{if(!busy)resetVerification();});
+c('restart-verification').addEventListener('click',()=>{if(!busy)resetVerification();});
+c('new-inquiry').addEventListener('click',()=>resetVerification(true));
+c('otp-verify').addEventListener('submit',event=>{event.preventDefault();run(event.submitter||c('otp-verify').querySelector('button'),async()=>{
+    const result=await api('otp/verify',{challengeId,code:c('otp-code').value.trim()}); proof=result.proof; verifiedEmail=result.email;
+    c('verified-email').textContent='✓ Simulated verification: '+verifiedEmail; c('demo-code').textContent=''; c('demo-code').hidden=true; showContactStep(3); c('inquiry-name').focus(); status('Demo code accepted. Complete your sample inquiry.');
+});});
+c('inquiry-form').addEventListener('submit',event=>{event.preventDefault();run(event.submitter||c('inquiry-form').querySelector('button'),async()=>{
+    const result=await api('inquiries',{proof,email:verifiedEmail,name:c('inquiry-name').value,service:c('inquiry-service').value,message:c('inquiry-message').value,consent:c('inquiry-consent').checked});
+    proof=''; c('inquiry-receipt').textContent='Reference: '+result.id; showContactStep(4); status(demoMode?'Sample saved in this tab. Demo inbox updated; no notification email was sent.':'Inquiry saved.');
+});});
+document.addEventListener('planner:brief',event=>{
+    preparedBrief=event.detail;
+    if(!proof && !challengeId && preparedBrief.email && preparedBrief.email!=='Not specified') c('contact-email').value=preparedBrief.email;
+    if(preparedBrief.name && preparedBrief.name!=='Not specified') c('inquiry-name').value=preparedBrief.name;
+    c('inquiry-service').value=preparedBrief.service;
+    c('inquiry-message').value=preparedBrief.message.slice(0,4000);
+    status('Project brief added to your inquiry. Verify your email and review before sending.');
+});
+(async()=>{
+    try { const config=await api('config'); demoMode=config.demo; c('contact-mode').textContent=demoMode?'Local simulation · Use fictional details. The code is displayed on this page; no email is sent.':'Email verification · no Google password required.'; }
+    catch { c('contact-mode').textContent='Inquiry server unavailable. Start the backend to use verification. Direct contact links remain available.'; c('otp-request').querySelector('button').disabled=true; return; }
+    let recorded=false;
+    const observer=new IntersectionObserver(entries=>{if(!recorded&&entries.some(e=>e.isIntersecting)){recorded=true;observer.disconnect();api('visit',{}).catch(()=>{});}},{threshold:0});observer.observe(c('contact'));
+})();
+
+updateDemoInbox();
+</script>
+</body>
 </html>
